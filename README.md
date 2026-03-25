@@ -1,130 +1,120 @@
-# FastAPI Todo Project (Educational)
+# 🚀 FastAPI Todo Service
 
----
+## 📌 О проекте
 
-### 📌 Description
+Backend-сервис для управления задачами (Todo), разработанный на
+**FastAPI** с использованием современных подходов к построению
+масштабируемых и поддерживаемых приложений.
 
-This is an **educational Todo application** built with **FastAPI**. The project is designed to demonstrate a clean backend architecture, modern Python tooling, and common patterns used in real-world web services.
+------------------------------------------------------------------------
 
-The application includes user authentication, task management, database migrations, caching, message brokers, and automated tests.
+## ✨ Ключевые возможности
 
----
+-   🔐 Аутентификация пользователей (email + OAuth)
+-   📝 Управление задачами (CRUD)
+-   🧱 Слоистая архитектура (API → Service → Repository)
+-   🗄 Работа с PostgreSQL + Alembic миграции
+-   ⚡ Кэширование (Redis)
+-   📬 Интеграция с брокером сообщений
+-   🧪 Unit и интеграционные тесты
+-   🐳 Docker и Docker Compose
 
-### 🚀 Features
+------------------------------------------------------------------------
 
-* User authentication (email + OAuth providers)
-* Todo / task management
-* Layered architecture (handlers, services, repositories)
-* PostgreSQL database with Alembic migrations
-* Cache layer
-* Message broker support
-* Dependency Injection
-* Docker & Docker Compose setup
-* Unit and integration tests
+## 🏗 Архитектура
 
----
+Проект реализован с акцентом на:
 
-### 🛠 Tech Stack
+-   Разделение доменов
+-   Инверсию зависимостей (DI)
+-   Изоляцию бизнес-логики
+-   Готовность к переходу на микросервисную архитектуру
 
-* **Python 3.13**
-* **FastAPI**
-* **SQLAlchemy**
-* **Alembic**
-* **PostgreSQL**
-* **Redis (cache)**
-* **Message Broker**
-* **Poetry**
-* **Pytest**
-* **Docker / Docker Compose**
+### Основные слои:
 
----
+-   **API (handlers)** --- обработка HTTP-запросов
+-   **Service** --- бизнес-логика
+-   **Repository** --- доступ к данным
+-   **Infrastructure** --- внешние зависимости (БД, кэш, брокер)
 
-### 📂 Project Structure
+------------------------------------------------------------------------
 
-```
-app/
-├── main.py            # Application entry point
-├── settings.py        # Application settings
-├── dependency.py      # Dependency injection
-├── exceptions.py      # Custom exceptions
-│
-├── infrastructure/    # External services (DB, cache, broker)
-├── users/             # User & auth domain
-├── tasks/             # Todo / tasks domain
-├── broker/            # Message broker logic
-│
-├── tests/             # Unit & integration tests
-├── alembic/           # Database migrations
-```
+## 🛠 Технологический стек
 
----
+-   Python 3.13
+-   FastAPI
+-   SQLAlchemy
+-   Alembic
+-   PostgreSQL
+-   Redis
+-   Message Broker
+-   Poetry
+-   Pytest
+-   Docker
 
-### ⚙️ Installation
+------------------------------------------------------------------------
 
-```bash
-# clone repository
+## 📂 Структура проекта
 
-git clone https://github.com/WIVVEX/pomodoro.git
-cd project
+    app/
+    ├── main.py
+    ├── settings.py
+    ├── dependency.py
+    ├── exceptions.py
+    │
+    ├── infrastructure/
+    ├── users/
+    ├── tasks/
+    ├── broker/
+    │
+    ├── tests/
+    ├── alembic/
 
-# install dependencies
+------------------------------------------------------------------------
+
+## ⚙️ Запуск проекта
+
+### Установка
+
+``` bash
 poetry install
 ```
 
----
+### Запуск
 
-### ▶️ Run Locally
-
-```bash
-# activate virtual environment
+``` bash
 poetry shell
-
-# start application
 uvicorn app.main:app --reload
 ```
 
-Application will be available at:
+Приложение: http://localhost:8000
 
-```
-http://localhost:8000
-```
+Документация: http://localhost:8000/docs
 
-Swagger UI:
+------------------------------------------------------------------------
 
-```
-http://localhost:8000/docs
-```
+## 🐳 Docker
 
----
-
-### 🐳 Run with Docker
-
-```bash
+``` bash
 docker-compose up --build
 ```
 
----
+------------------------------------------------------------------------
 
-### 🧪 Tests
+## 🧪 Тестирование
 
-```bash
+``` bash
 pytest
 ```
 
----
+------------------------------------------------------------------------
 
-### 🎓 Purpose
+## 🎯 Цель проекта
 
-This is a **first serious backend project** created during studies.
+Проект создан как часть обучения backend-разработке и демонстрирует:
 
-The main goals of this project:
+-   практическое применение FastAPI
+-   работу с инфраструктурой (БД, кэш, брокеры)
+-   построение архитектуры, приближенной к production
 
-* Learn FastAPI and modern Python backend development
-* Practice clean architecture and separation of concerns
-* Work with databases, migrations, caching, and message brokers
-* Gain experience with Docker and testing
-
-This project is **not a tutorial or a guide**, but a hands-on learning project built step by step during the learning process.
-
----
-
+------------------------------------------------------------------------

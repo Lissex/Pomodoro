@@ -4,3 +4,7 @@ __pycache__/
 *.local*
 /.vscode/
 
+.pytest_cache/
+.venv/
+.ruff_cache
+*.egg-info/
